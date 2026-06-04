@@ -455,6 +455,9 @@ public class Publisher extends PublisherBase implements IReferenceResolver, IVal
         log("Generating QA");
         log("Validation output in "+val.generate(pf.sourceIg.getName(), pf.errors, pf.fileList, Utilities.path(settings.getDestDir() != null ? settings.getDestDir() : pf.outputDir, "qa.html"), pf.suppressedMessages, pinSummary()));
       }
+      // all terminology work (incl. genCombinedPackage's value-set expansion, and QA) is done by
+      // here; unload now (this also performs the final flush of the tx cache, so it persists complete).
+      pf.context.unload();
       recordOutcome(null, val);
       buildTracker.setBooleanProperty("status", "complete", true, null);
       buildTracker.save();

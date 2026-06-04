@@ -376,7 +376,9 @@ public class PublisherGenerator extends PublisherBase implements BaseRenderer.Re
     for (FetchedFile f : pf.fileList) {
       f.trim();
     }
-    pf.context.unload();
+    // pf.context.unload() moved to the end of createIg(): genCombinedPackage() (below, same method)
+    // and other later work still use the terminology context; unloading here flushes+clears the
+    // tx cache mid-build, after which those expansions overwrite the persisted cache with partial data.
     for (RelatedIG ig : pf.relatedIGs) {
       ig.dump();
     }
